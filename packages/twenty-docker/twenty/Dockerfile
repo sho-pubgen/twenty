@@ -26,6 +26,7 @@ FROM common-deps AS twenty-server-build
 # Copy sourcecode after installing dependences to accelerate subsequents builds
 COPY ./packages/twenty-emails /app/packages/twenty-emails
 COPY ./packages/twenty-shared /app/packages/twenty-shared
+COPY ./packages/twenty-ui /app/packages/twenty-ui
 COPY ./packages/twenty-server /app/packages/twenty-server
 
 RUN yarn workspace twenty-emails lingui compile
