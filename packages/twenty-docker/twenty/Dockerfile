@@ -32,8 +32,10 @@ COPY ./packages/twenty-server /app/packages/twenty-server
 RUN yarn workspace twenty-emails lingui compile
 RUN npx nx run twenty-shared:build
 RUN npx nx run twenty-ui:build
-RUN npx nx run twenty-server:build
-RUN echo "Checking build output..." && ls -la /app/packages/twenty-server/dist/ && echo "Checking database files..." && ls -la /app/packages/twenty-server/dist/src/database/typeorm/core/ || echo "Database files not found"
+RUN echo "Building twenty-server..." && npx nx run twenty-server:build || (echo "Build failed!" && exit 1)
+RUN echo "Build completed. Checking output..." && ls -la /app/packages/twenty-server/dist/
+RUN echo "Checking database files..." && ls -la /app/packages/twenty-server/dist/src/database/typeorm/core/ || echo "Database files not found"
+RUN echo "Checking if core.datasource.js exists..." && test -f /app/packages/twenty-server/dist/src/database/typeorm/core/core.datasource.js && echo "File exists!" || (echo "File missing! Build failed!" && exit 1)
 
 RUN yarn workspaces focus --production twenty-emails twenty-shared twenty-server
 
