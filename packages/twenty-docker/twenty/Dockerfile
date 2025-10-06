@@ -33,7 +33,7 @@ RUN yarn workspace twenty-emails lingui compile
 RUN npx nx run twenty-shared:build
 RUN npx nx run twenty-ui:build
 RUN npx nx run twenty-server:build
-RUN ls -la /app/packages/twenty-server/dist/src/database/typeorm/core/ || echo "Build output not found"
+RUN echo "Checking build output..." && ls -la /app/packages/twenty-server/dist/ && echo "Checking database files..." && ls -la /app/packages/twenty-server/dist/src/database/typeorm/core/ || echo "Database files not found"
 
 RUN yarn workspaces focus --production twenty-emails twenty-shared twenty-server
 
