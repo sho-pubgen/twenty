@@ -30,6 +30,8 @@ COPY ./packages/twenty-ui /app/packages/twenty-ui
 COPY ./packages/twenty-server /app/packages/twenty-server
 
 RUN yarn workspace twenty-emails lingui compile
+RUN npx nx run twenty-shared:build
+RUN npx nx run twenty-ui:build
 RUN npx nx run twenty-server:build
 
 RUN yarn workspaces focus --production twenty-emails twenty-shared twenty-server
